@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: Brand Perception Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&family=Montserrat:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Neutrals */
+  --ink: #1C1C28;
+  --fg-1: #1C1C28;
+  --fg-2: #4A4A5A;
+  --fg-3: #7A7A8A;
+  --bg-1: #FFFFFF;
+  --bg-2: #F7F7F9;
+  --bg-3: #EDEDF0;
+  --border-subtle: rgba(0,0,0,0.07);
+  --border-default: rgba(0,0,0,0.13);
+
+  /* Accent */
+  --accent: #3D5A80;
+  --accent-light: #E8EFF6;
+  --accent-text: #2B4162;
+
+  /* Warm highlight */
+  --warm: #C76E45;
+  --warm-light: #FDF0EB;
+
+  /* Semantic */
+  --success-fg: #2E7D6B;
+  --success-bg: #E6F5F0;
+  --success-solid: #3DAA8F;
+  --warning-fg: #946B2D;
+  --warning-bg: #FDF6E7;
+  --error-fg: #9B3B3B;
+  --error-bg: #FDE8E8;
+
+  /* Product colors (for case study content, not portfolio brand) */
+  --product-fm: #3DAA8F;
+  --product-payments: #C6993A;
+  --product-fraud: #C76E45;
+  --product-credit: #3D5A80;
+
+  /* Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  font-family: var(--font-body); color: var(--fg-1); background: var(--bg-1);
+  margin: 0; padding: 0; font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+.page { max-width: 960px; margin: 0 auto; padding: 64px 48px 96px; }
+
+/* ── Hero ── */
+.hero { padding-bottom: 48px; }
+.eyebrow {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 14px;
+}
+.hero-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 42px; line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0 0 20px; max-width: 820px;
+}
+.hero-title em { font-style: italic; font-weight: 500; color: var(--accent); }
+.hero-sub {
+  font-size: 17px; line-height: 1.6; color: var(--fg-2);
+  max-width: 700px; margin: 0 0 28px;
+}
+.meta-row {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  font-size: 13px; color: var(--fg-3);
+  border-top: 1px solid var(--border-subtle); padding-top: 16px;
+}
+.meta-row strong { color: var(--fg-2); font-weight: 600; }
+
+/* ── Stat strip ── */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 14px; margin: 0 0 56px;
+}
+.stat-cell {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 22px 18px; text-align: center;
+  border-top: 3px solid var(--accent);
+}
+.stat-num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 36px; line-height: 1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 12px; color: var(--fg-3); line-height: 1.35; }
+
+/* ── Section ── */
+section { margin-bottom: 56px; }
+.section-head {
+  border-top: 1px solid var(--border-default);
+  padding-top: 24px; margin-bottom: 16px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+}
+.section-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 26px; line-height: 1.15; letter-spacing: -0.015em;
+  color: var(--ink); margin: 0;
+}
+.section-title em { font-style: italic; font-weight: 500; color: var(--accent); }
+.section-eyebrow {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); white-space: nowrap;
+}
+.section-caption {
+  font-size: 14px; color: var(--fg-2); line-height: 1.6;
+  margin: 0 0 20px; max-width: 680px;
+}
+
+/* ── Dark callout ── */
+.callout-dark {
+  background: var(--ink); color: #fff;
+  border-radius: var(--radius-lg); padding: 22px 26px; margin-bottom: 18px;
+}
+.callout-dark .eyebrow { color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.callout-dark-headline {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 20px; line-height: 1.35; letter-spacing: -0.01em;
+  color: #fff; margin: 0;
+}
+.callout-dark-headline strong { color: var(--success-solid); font-weight: 700; }
+
+/* ── Pipeline ── */
+.pipeline {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin: 18px 0;
+}
+.pipe-node {
+  background: var(--bg-2); border: 1px solid var(--border-default);
+  border-radius: var(--radius-md); padding: 8px 14px;
+  font-size: 12px; font-weight: 600; color: var(--fg-1);
+}
+.pipe-node.ai {
+  background: var(--ink); color: #fff; border-color: var(--ink);
+}
+.pipe-arrow { font-size: 14px; color: var(--fg-3); line-height: 1; }
+
+/* ── Gradient viz ── */
+.gradient-viz { margin: 20px 0 8px; }
+.grad-row {
+  display: grid; grid-template-columns: 80px 1fr 54px;
+  gap: 12px; align-items: center; margin-bottom: 8px;
+}
+.grad-label { font-size: 13px; font-weight: 600; color: var(--fg-1); text-align: right; }
+.grad-track {
+  position: relative; height: 34px;
+  background: var(--bg-3); border-radius: 6px; overflow: hidden;
+}
+.grad-fill {
+  position: absolute; left: 0; top: 0; height: 100%; border-radius: 6px;
+  display: flex; align-items: center; padding-left: 12px;
+}
+.grad-fill-label { font-size: 12px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.grad-val {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right;
+}
+.grad-verdict {
+  font-size: 10px; color: var(--fg-3); margin-top: 1px; text-align: right;
+  font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+}
+
+/* ── Strategy cards ── */
+.strat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.strat-card {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 18px 16px 16px; border-top: 3px solid;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.strat-card.fm { border-top-color: var(--product-fm); }
+.strat-card.payments { border-top-color: var(--product-payments); }
+.strat-card.fraud { border-top-color: var(--product-fraud); }
+.strat-card.credit { border-top-color: var(--product-credit); }
+.strat-head { display: flex; justify-content: space-between; align-items: center; }
+.strat-name { font-weight: 700; font-size: 13px; color: var(--ink); }
+.strat-verb {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-pill); line-height: 1;
+}
+.strat-card.fm .strat-verb { background: rgba(61,170,143,0.12); color: var(--success-fg); }
+.strat-card.payments .strat-verb { background: rgba(198,153,58,0.12); color: var(--warning-fg); }
+.strat-card.fraud .strat-verb { background: rgba(199,110,69,0.12); color: #9B4B28; }
+.strat-card.credit .strat-verb { background: var(--accent-light); color: var(--accent-text); }
+.strat-hero-num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 34px; line-height: 1; letter-spacing: -0.02em; margin: 0;
+}
+.strat-card.fm .strat-hero-num { color: var(--success-fg); }
+.strat-card.payments .strat-hero-num { color: var(--warning-fg); }
+.strat-card.fraud .strat-hero-num { color: var(--warm); }
+.strat-card.credit .strat-hero-num { color: var(--accent); }
+.strat-hero-caption {
+  font-size: 11.5px; line-height: 1.4; color: var(--fg-2); margin: -4px 0 0;
+}
+.strat-hero-caption strong { color: var(--ink); font-weight: 600; }
+.strat-body { font-size: 12px; line-height: 1.5; color: var(--fg-2); margin: 0; }
+.strat-body strong { color: var(--fg-1); }
+
+/* ── Pills ── */
+.pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.pill {
+  display: inline-block; font-size: 10px; line-height: 1;
+  font-weight: 600; padding: 4px 8px; border-radius: var(--radius-sm);
+}
+.pill-win { background: var(--success-bg); color: var(--success-fg); }
+.pill-watch { background: var(--error-bg); color: var(--error-fg); }
+.pill-neutral { background: var(--bg-3); color: var(--fg-2); }
+
+/* ── Won/Lost cards ── */
+.wl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.wl-card {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 20px; border-left: 3px solid var(--success-solid);
+}
+.wl-eyebrow {
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600; color: var(--fg-3); margin: 0 0 4px;
+}
+.wl-name { font-weight: 700; font-size: 15px; color: var(--ink); margin: 0; }
+.wl-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.wl-stat { text-align: center; }
+.wl-stat-val {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 22px; line-height: 1; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.wl-stat-label { font-size: 10px; color: var(--fg-3); margin-top: 3px; }
+
+/* ── AI split ── */
+.ai-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.ai-col {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 18px; border-top: 3px solid;
+}
+.ai-col.machine { border-top-color: var(--success-solid); }
+.ai-col.human { border-top-color: var(--ink); }
+.ai-col-title { font-weight: 700; font-size: 13px; color: var(--ink); margin: 0 0 10px; }
+.ai-item {
+  font-size: 12.5px; line-height: 1.5; color: var(--fg-2);
+  padding: 5px 0; border-bottom: 1px solid var(--border-subtle);
+}
+.ai-item:last-child { border-bottom: none; }
+.ai-item strong { color: var(--fg-1); font-weight: 600; }
+
+/* ── Hypothesis grid ── */
+.hyp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.hyp-cell {
+  border-radius: var(--radius-md); padding: 12px 14px; border-left: 3px solid;
+}
+.hyp-cell.supported { background: var(--success-bg); border-left-color: var(--success-solid); }
+.hyp-cell.partial { background: var(--warning-bg); border-left-color: var(--product-payments); }
+.hyp-cell.unresolved { background: var(--bg-3); border-left-color: var(--fg-3); }
+.hyp-id {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--fg-3); margin: 0 0 2px;
+}
+.hyp-verdict { font-size: 12px; font-weight: 700; color: var(--fg-1); margin: 0 0 2px; }
+.hyp-detail { font-size: 11px; color: var(--fg-2); line-height: 1.4; margin: 0; }
+
+/* ── Data source grid ── */
+.ds-grid {
+  display: grid; grid-template-columns: 130px 1fr 150px;
+  border-top: 1px solid var(--border-default); margin: 14px 0;
+}
+.ds-hd {
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600; color: var(--accent);
+  padding: 10px 10px 8px 0; border-bottom: 1px solid var(--border-default);
+}
+.ds-cell {
+  padding: 10px 10px 10px 0; border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px; line-height: 1.45; color: var(--fg-2);
+}
+.ds-cell strong { color: var(--fg-1); font-weight: 600; }
+.ds-cell em { font-size: 11px; color: var(--fg-3); }
+
+/* ── Calibration bars ── */
+.cal-row {
+  display: grid; grid-template-columns: 90px 1fr 70px;
+  gap: 10px; align-items: center; margin-bottom: 6px;
+}
+.cal-label { font-size: 12px; font-weight: 500; color: var(--fg-2); text-align: right; }
+.cal-track {
+  position: relative; height: 18px; background: var(--bg-3);
+  border-radius: 4px; overflow: hidden;
+}
+.cal-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; }
+.cal-target { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+.cal-val { font-size: 12px; font-weight: 600; color: var(--fg-1); font-variant-numeric: tabular-nums; }
+.cal-val small { font-weight: 400; color: var(--fg-3); }
+
+/* ── Impact cards ── */
+.impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.impact-card {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 20px 18px; border-top: 3px solid;
+}
+.impact-card.a { border-top-color: var(--success-solid); }
+.impact-card.b { border-top-color: var(--accent); }
+.impact-card.c { border-top-color: var(--warm); }
+.impact-title { font-weight: 700; font-size: 14px; color: var(--ink); margin: 0 0 6px; }
+.impact-body { font-size: 12.5px; line-height: 1.5; color: var(--fg-2); margin: 0; }
+.impact-body strong { color: var(--fg-1); }
+
+/* ── Quote ── */
+.quote-block {
+  border-left: 3px solid var(--accent);
+  padding: 12px 18px; margin: 18px 0;
+  background: var(--bg-2); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.quote-text { font-size: 14px; line-height: 1.6; color: var(--fg-1); font-style: italic; margin: 0 0 4px; }
+.quote-source { font-size: 11px; color: var(--fg-3); font-style: normal; }
+
+/* ── Reflection blocks ── */
+.reflect {
+  padding: 16px 20px; margin: 14px 0;
+  background: var(--bg-2); border-left: 3px solid;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.reflect.good { border-left-color: var(--success-solid); }
+.reflect.diff { border-left-color: var(--warm); }
+.reflect.learn { border-left-color: var(--accent); }
+.reflect-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; margin: 0 0 5px;
+}
+.reflect.good .reflect-title { color: var(--success-fg); }
+.reflect.diff .reflect-title { color: var(--warm); }
+.reflect.learn .reflect-title { color: var(--accent); }
+.reflect-body { font-size: 13px; line-height: 1.55; color: var(--fg-2); margin: 0; }
+.reflect-body strong { color: var(--fg-1); }
+
+/* ── Connector ── */
+.connector {
+  text-align: center; padding: 6px 0; margin: -10px 0 0;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--fg-3);
+}
+
+/* ── Footer ── */
+.page-footer {
+  margin-top: 56px; padding-top: 20px;
+  border-top: 1px solid var(--border-default);
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; color: var(--fg-3);
+}
+.page-footer strong { color: var(--fg-2); font-weight: 500; }
+
+/* ── Caption ── */
+.caption {
+  font-size: 11px; color: var(--fg-3); font-style: italic;
+  margin: 6px 0 0; line-height: 1.45;
+}
+.caption strong { color: var(--fg-2); font-weight: 600; font-style: normal; }
+
+/* ── Responsive ── */
+@media (max-width: 800px) {
+  .page { padding: 32px 20px 64px; }
+  .hero-title { font-size: 30px; }
+  .stat-strip, .strat-grid, .impact-grid { grid-template-columns: 1fr 1fr; }
+  .hyp-grid { grid-template-columns: 1fr; }
+  .ai-split, .wl-grid { grid-template-columns: 1fr; }
+  .ds-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .page { max-width: 100%; padding: 32px 24px; }
+  .callout-dark { background: var(--bg-3) !important; color: var(--fg-1) !important; border: 1px solid var(--border-default); }
+  .callout-dark .eyebrow { color: var(--accent) !important; }
+  .callout-dark-headline, .callout-dark-headline strong { color: var(--ink) !important; }
+  section { page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<!-- PASSWORD GATE -->
+<div id="gate" style="position:fixed;inset:0;z-index:1000;background:#1C1C28;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;">
+  <h1 style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:28px;color:#fff;margin:0;letter-spacing:-0.02em;">Brayden Decker</h1>
+  <p style="font-size:14px;color:rgba(255,255,255,0.5);margin:0;">This portfolio is password-protected.</p>
+  <form id="gate-form" style="display:flex;gap:8px;">
+    <input type="password" id="gate-input" placeholder="Enter password" autocomplete="off" autofocus style="font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;padding:10px 16px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:#fff;outline:none;width:240px;">
+    <button type="submit" style="font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:14px;padding:10px 20px;border:none;border-radius:8px;background:#3D5A80;color:#fff;cursor:pointer;">Enter</button>
+  </form>
+  <p id="gate-error" style="font-size:13px;color:#E57373;height:18px;margin:0;"></p>
+</div>
+<!-- NAV -->
+<nav style="border-bottom:1px solid rgba(0,0,0,0.13);padding:14px 48px;display:flex;justify-content:space-between;align-items:center;background:#fff;">
+  <a href="index.html" style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:15px;color:#1C1C28;text-decoration:none;letter-spacing:-0.01em;">Brayden Decker</a>
+  <div style="display:flex;gap:6px;">
+    <a href="index.html" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">About</a>
+    <a href="brand-perception.html" class="nav-cs-link" data-page="brand-perception" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">Brand Perception</a>
+    <a href="fi-insights.html" class="nav-cs-link" data-page="fi-insights" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">FI Insights</a>
+    <a href="strategic-jtbd.html" class="nav-cs-link" data-page="strategic-jtbd" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">Strategic JTBD</a>
+  </div>
+</nav>
+<script>
+(function() {
+  var PASS = 'bdeck1485';
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('gate-input');
+  var error = document.getElementById('gate-error');
+  if (sessionStorage.getItem('portfolio-auth') === 'true') {
+    gate.style.display = 'none';
+  }
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (input.value === PASS) {
+      sessionStorage.setItem('portfolio-auth', 'true');
+      gate.style.display = 'none';
+    } else {
+      error.textContent = 'Incorrect password.';
+      input.value = '';
+      input.focus();
+    }
+  });
+  var page = location.pathname.split('/').pop().replace('.html','');
+  document.querySelectorAll('.nav-cs-link').forEach(function(a) {
+    if (a.dataset.page === page) {
+      a.style.background = '#1C1C28';
+      a.style.color = '#fff';
+    }
+  });
+})();
+</script>
+
+<div class="page">
+
+<!-- ════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════ -->
+<div class="hero">
+  <p class="eyebrow">Case Study</p>
+  <h1 class="hero-title">I built an internal brand audit that replaced <em>six figures of assumptions.</em></h1>
+  <p class="hero-sub">I used AI-augmented mixed methods to audit Plaid's brand perception across four product areas &mdash; rewriting the product marketing strategy and unlocking a $250K external study.</p>
+  <div class="meta-row">
+    <span><strong>Brayden Decker</strong> &middot; Lead Researcher</span>
+    <span><strong>~3&ndash;4 months</strong> &middot; 2025&ndash;2026</span>
+    <span><strong>Plaid</strong></span>
+  </div>
+</div>
+
+<div class="stat-strip">
+  <div class="stat-cell">
+    <div class="stat-num">900+</div>
+    <div class="stat-label">Gong sales calls coded</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">800</div>
+    <div class="stat-label">Decision-makers surveyed</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">652</div>
+    <div class="stat-label">Calls matched to won/lost</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Hypotheses tested</div>
+  </div>
+</div>
+
+
+<!-- ═══ 1. THE PROBLEM ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Should we spend $250K on a brand tracker <em>we can't design yet?</em></h2>
+    <span class="section-eyebrow">The Problem</span>
+  </div>
+  <p class="section-caption">Plaid had an existing brand survey (n=800, external panel) but the team had concerns about panel quality and whether it was measuring the right things. PMM was evaluating a $130K&ndash;$250K investment in a more tailored external tracker &mdash; but the proposed instrument's competitor sets, attribute lists, and segment definitions were all assumption-based. My research question: can I validate those inputs with internal data before the org commits six figures?</p>
+
+  <div class="callout-dark">
+    <p class="eyebrow">Hypothesis framework</p>
+    <p class="callout-dark-headline">Six hypotheses, four product areas, three segments. <strong>Every finding traceable to a specific call, survey response, or CRM record.</strong></p>
+  </div>
+
+  <div class="hyp-grid">
+    <div class="hyp-cell supported">
+      <p class="hyp-id">H1</p>
+      <p class="hyp-verdict">Supported</p>
+      <p class="hyp-detail">FM &amp; Payments awareness saturated in fintech</p>
+    </div>
+    <div class="hyp-cell supported">
+      <p class="hyp-id">H2</p>
+      <p class="hyp-verdict">Supported</p>
+      <p class="hyp-detail">Fraud &amp; Credit awareness has significant room to grow</p>
+    </div>
+    <div class="hyp-cell partial">
+      <p class="hyp-id">H3</p>
+      <p class="hyp-verdict">Nuanced</p>
+      <p class="hyp-detail">SMB is the most confused segment &mdash; not Enterprise</p>
+    </div>
+    <div class="hyp-cell unresolved">
+      <p class="hyp-id">H4a</p>
+      <p class="hyp-verdict">Unresolved</p>
+      <p class="hyp-detail">Negative sentiment in banking &mdash; insufficient evidence</p>
+    </div>
+    <div class="hyp-cell supported">
+      <p class="hyp-id">H4b</p>
+      <p class="hyp-verdict">Supported</p>
+      <p class="hyp-detail">Platform intermediaries block shortlisting</p>
+    </div>
+    <div class="hyp-cell supported">
+      <p class="hyp-id">H4c</p>
+      <p class="hyp-verdict">Supported</p>
+      <p class="hyp-detail">Compliance decision-makers unreachable</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ 2. THE METHOD ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Four sources measuring <em>different populations</em></h2>
+    <span class="section-eyebrow">The Method</span>
+  </div>
+  <p class="section-caption">No single source answers the brand question. The existing brand survey gave directional signal but had panel quality concerns &mdash; so I triangulated it against Gong transcripts (what happens when prospects find Plaid) and won/lost analysis (which signals predict revenue). Convergence across sources = actionable. Single-source = directional only.</p>
+
+  <div class="ds-grid">
+    <div class="ds-hd">Source</div>
+    <div class="ds-hd">What it measures</div>
+    <div class="ds-hd">Population</div>
+
+    <div class="ds-cell"><strong>Brand Survey</strong></div>
+    <div class="ds-cell">Unaided/aided recall, preference, WTP</div>
+    <div class="ds-cell">n=800 decision-makers<br><em>existing panel &mdash; quality concerns</em></div>
+
+    <div class="ds-cell"><strong>Gong Transcripts</strong></div>
+    <div class="ds-cell">Comprehension, confusion type, attribute mentions</div>
+    <div class="ds-cell">900+ prospect calls<br><em>in Plaid's funnel</em></div>
+
+    <div class="ds-cell"><strong>Won/Lost Bayesian</strong></div>
+    <div class="ds-cell">Do call-time signals predict deal outcomes?</div>
+    <div class="ds-cell">652 matched to CRM<br><em>revenue correlation</em></div>
+
+    <div class="ds-cell"><strong>OOH Campaign</strong></div>
+    <div class="ds-cell">Do brand campaigns lift Plaid or the category?</div>
+    <div class="ds-cell">500/market exp vs. ctrl<br><em>campaign effectiveness</em></div>
+  </div>
+
+  <div class="callout-dark">
+    <p class="eyebrow">Statistical approach</p>
+    <p class="callout-dark-headline">Bayesian, not frequentist. <strong>Beta-Binomial posteriors with 100K Monte Carlo draws</strong> &mdash; because "P(won&nbsp;>&nbsp;lost)&nbsp;=&nbsp;0.97" is actionable in a way that "p&nbsp;<&nbsp;0.05" is not.</p>
+  </div>
+</section>
+
+
+<!-- ═══ 3. AI-AUGMENTED RESEARCH ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">One researcher, <em>900 calls</em></h2>
+    <span class="section-eyebrow">AI-Augmented Research</span>
+  </div>
+  <p class="section-caption">This project would not have been feasible without AI augmentation. I used Claude Code with Glean MCP to search semantically across Plaid's entire Gong corpus, code transcripts against structured rubrics, and run the Bayesian analysis pipeline.</p>
+
+  <div class="pipeline">
+    <span class="pipe-node">Glean search</span>
+    <span class="pipe-arrow">&rarr;</span>
+    <span class="pipe-node">Gong transcript</span>
+    <span class="pipe-arrow">&rarr;</span>
+    <span class="pipe-node ai">LLM coding (10 attr &times; 4 dims)</span>
+    <span class="pipe-arrow">&rarr;</span>
+    <span class="pipe-node">CSV evidence tables</span>
+    <span class="pipe-arrow">&rarr;</span>
+    <span class="pipe-node ai">Bayesian analysis</span>
+    <span class="pipe-arrow">&rarr;</span>
+    <span class="pipe-node">Synthesis</span>
+  </div>
+
+  <div class="ai-split">
+    <div class="ai-col machine">
+      <p class="ai-col-title">AI added value (10x throughput)</p>
+      <div class="ai-item"><strong>599 calls</strong> coded against 10 attributes &times; 4 scoring dimensions</div>
+      <div class="ai-item">Structured evidence trails: CSVs, numbered flags, cross-cutting trackers</div>
+      <div class="ai-item">Bayesian scripts: Beta-Binomial posteriors, era contrasts, fuzzy Salesforce matching</div>
+      <div class="ai-item">Consistent rubric (v3, 13 edge-case rules) applied identically across all calls</div>
+    </div>
+    <div class="ai-col human">
+      <p class="ai-col-title">Human judgment required (0x AI capability)</p>
+      <div class="ai-item">Hypothesis interpretation: does this pattern support or challenge a hypothesis?</div>
+      <div class="ai-item"><strong>40+ flags</strong> requiring researcher decisions on competitor sets, sample sizes, contradictions</div>
+      <div class="ai-item">Translating "P=0.97 for integration ease" into product marketing recommendations</div>
+      <div class="ai-item">Catching 27 overcoded calls, correcting scores, re-running all three analyses</div>
+    </div>
+  </div>
+
+  <p class="caption"><strong>The research protocol:</strong> A 3,000-word instruction file specifying hypothesis frameworks, output formats, citation rules, flag conventions, and explicit boundaries between AI tasks and human judgment. The key architectural decision of the project.</p>
+
+  <p style="font-size:13px;font-weight:600;color:var(--fg-2);margin:18px 0 8px;">LLM coding calibration: 200 calls &times; 10 attributes = 2,000 decisions</p>
+  <div class="cal-row">
+    <span class="cal-label">Present</span>
+    <div class="cal-track">
+      <div class="cal-fill" style="width:77%;background:var(--accent);"></div>
+      <div class="cal-target" style="left:85%;" title="85% target"></div>
+    </div>
+    <span class="cal-val">77% <small>(target 85%)</small></span>
+  </div>
+  <div class="cal-row">
+    <span class="cal-label">Valence</span>
+    <div class="cal-track">
+      <div class="cal-fill" style="width:80%;background:var(--success-solid);"></div>
+      <div class="cal-target" style="left:80%;"></div>
+    </div>
+    <span class="cal-val">80% <small style="color:var(--success-fg);">(met)</small></span>
+  </div>
+  <p class="caption">Present threshold not met. All prevalence estimates carry &plusmn;5&ndash;10pp systematic error, documented in every output. Three attributes flagged as directional only.</p>
+</section>
+
+
+<!-- ═══ 4. THE GRADIENT ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Comprehension follows a <em>gradient</em></h2>
+    <span class="section-eyebrow">Key Finding 1</span>
+  </div>
+
+  <div class="callout-dark">
+    <p class="eyebrow">The pattern</p>
+    <p class="callout-dark-headline">Awareness, comprehension, preference, and win rate <strong>all degrade with distance from the core product.</strong></p>
+  </div>
+
+  <div class="gradient-viz">
+    <div class="grad-row">
+      <span class="grad-label">FM</span>
+      <div class="grad-track">
+        <div class="grad-fill" style="width:80%;background:var(--product-fm);">
+          <span class="grad-fill-label">80%</span>
+        </div>
+      </div>
+      <div><div class="grad-val">80%</div><div class="grad-verdict">Hold</div></div>
+    </div>
+    <div class="grad-row">
+      <span class="grad-label">Payments</span>
+      <div class="grad-track">
+        <div class="grad-fill" style="width:67%;background:var(--product-payments);">
+          <span class="grad-fill-label">67%</span>
+        </div>
+      </div>
+      <div><div class="grad-val">67%</div><div class="grad-verdict">Reframe</div></div>
+    </div>
+    <div class="grad-row">
+      <span class="grad-label">Credit</span>
+      <div class="grad-track">
+        <div class="grad-fill" style="width:56%;background:var(--product-credit);">
+          <span class="grad-fill-label">56%</span>
+        </div>
+      </div>
+      <div><div class="grad-val">56%</div><div class="grad-verdict">Build</div></div>
+    </div>
+    <div class="grad-row">
+      <span class="grad-label">Fraud</span>
+      <div class="grad-track">
+        <div class="grad-fill" style="width:44%;background:var(--product-fraud);">
+          <span class="grad-fill-label">44%</span>
+        </div>
+      </div>
+      <div><div class="grad-val">44%</div><div class="grad-verdict">Activate</div></div>
+    </div>
+  </div>
+  <p class="caption">Percentage of net-new prospects who understood the product at call time. 1,044 coded calls, 2023&ndash;2026.</p>
+</section>
+
+
+<!-- ═══ 5. FOUR STRATEGIES ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Four products, four plays</h2>
+    <span class="section-eyebrow">Key Finding 2</span>
+  </div>
+
+  <div class="strat-grid">
+    <div class="strat-card fm">
+      <div class="strat-head">
+        <span class="strat-name">FM</span>
+        <span class="strat-verb">Hold</span>
+      </div>
+      <p class="strat-hero-num">5%</p>
+      <p class="strat-hero-caption">confusion &mdash; down from <strong>25%</strong></p>
+      <p class="strat-body">The brand works. Confusion fading every year. <strong>No new investment.</strong> Feed the cross-sell engine.</p>
+      <div class="pills"><span class="pill pill-win">Protect</span></div>
+    </div>
+
+    <div class="strat-card payments">
+      <div class="strat-head">
+        <span class="strat-name">Payments</span>
+        <span class="strat-verb">Reframe</span>
+      </div>
+      <p class="strat-hero-num">30%</p>
+      <p class="strat-hero-caption">confused about <strong>how</strong>, not <strong>what</strong></p>
+      <p class="strat-body">Win rate dropped <strong>67%&rarr;49%</strong>. $10.9M pricing losses. Lead with "pay-by-bank" framing.</p>
+      <div class="pills">
+        <span class="pill pill-watch">$10.9M losses</span>
+        <span class="pill pill-win">ACH +47%</span>
+      </div>
+    </div>
+
+    <div class="strat-card fraud">
+      <div class="strat-head">
+        <span class="strat-name">Fraud</span>
+        <span class="strat-verb">Activate</span>
+      </div>
+      <p class="strat-hero-num">57pp</p>
+      <p class="strat-hero-caption"><strong>aided-to-unaided</strong> recall gap</p>
+      <p class="strat-body">67.6% recognize when prompted, 10.9% unprompted. Association exists &mdash; <strong>doesn't fire at buying time.</strong></p>
+      <div class="pills">
+        <span class="pill pill-watch">Trending wrong</span>
+        <span class="pill pill-win">Op-eff P=.99</span>
+      </div>
+    </div>
+
+    <div class="strat-card credit">
+      <div class="strat-head">
+        <span class="strat-name">Credit</span>
+        <span class="strat-verb">Build</span>
+      </div>
+      <p class="strat-hero-num">18/20</p>
+      <p class="strat-hero-caption">existing customers <strong>unaware</strong></p>
+      <p class="strat-body">38.3% prompted association. Every miss = a <strong>157% NRR</strong> customer lost. $109M base untapped.</p>
+      <div class="pills">
+        <span class="pill pill-watch">Deepest gap</span>
+        <span class="pill pill-win">157% NRR</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ 6. WON/LOST HEADLINE ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Confusion doesn't predict revenue. <em>Integration ease does.</em></h2>
+    <span class="section-eyebrow">Key Finding 3</span>
+  </div>
+
+  <div class="callout-dark">
+    <p class="eyebrow">Won/lost Bayesian &middot; 652 matched calls</p>
+    <p class="callout-dark-headline">Won and lost deals arrive <strong>equally confused</strong> (10.6% vs. 12.2%). AEs recover confusion in-call. Comprehension investment improves AE efficiency &mdash; it does not move win rate directly.</p>
+  </div>
+
+  <p class="connector">But two attributes predict winning in Fraud</p>
+
+  <div class="wl-grid">
+    <div class="wl-card">
+      <p class="wl-eyebrow">Revenue lever 1</p>
+      <p class="wl-name">Operational Efficiency</p>
+      <div class="wl-stat-row">
+        <div class="wl-stat">
+          <div class="wl-stat-val" style="color:var(--success-fg);">80%</div>
+          <div class="wl-stat-label">won deals</div>
+        </div>
+        <div class="wl-stat">
+          <div class="wl-stat-val" style="color:var(--error-fg);">53%</div>
+          <div class="wl-stat-label">lost deals</div>
+        </div>
+        <div class="wl-stat">
+          <div class="wl-stat-val">+21pp</div>
+          <div class="wl-stat-label">P = 0.99</div>
+        </div>
+      </div>
+    </div>
+    <div class="wl-card">
+      <p class="wl-eyebrow">Revenue lever 2</p>
+      <p class="wl-name">Integration Ease</p>
+      <div class="wl-stat-row">
+        <div class="wl-stat">
+          <div class="wl-stat-val" style="color:var(--success-fg);">53%</div>
+          <div class="wl-stat-label">won deals</div>
+        </div>
+        <div class="wl-stat">
+          <div class="wl-stat-val" style="color:var(--error-fg);">36%</div>
+          <div class="wl-stat-label">lost deals</div>
+        </div>
+        <div class="wl-stat">
+          <div class="wl-stat-val">+20pp</div>
+          <div class="wl-stat-label">P = 0.98</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="caption">Both confirmed in recent (2025&ndash;26) and historical (2023&ndash;24) data. Both fraud-specific &mdash; no other product shows a confirmed won/lost attribute signal at current sample sizes.</p>
+
+  <div class="quote-block" style="margin-top:20px;">
+    <p class="quote-text">"I've known Plaid as a way to connect bank accounts. I didn't know there was the potential to do identity verification."</p>
+    <p class="quote-source">&mdash; SMB Founder, Gong call</p>
+  </div>
+</section>
+
+
+<!-- ═══ 7. IMPACT ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Three outcomes</h2>
+    <span class="section-eyebrow">Impact</span>
+  </div>
+
+  <div class="impact-grid">
+    <div class="impact-card a">
+      <p class="impact-title">Positioning strategy adopted</p>
+      <p class="impact-body">The <strong>Hold / Reframe / Activate / Build</strong> framework became PMM's organizing logic. General brand campaigns redirected toward product-specific interventions.</p>
+    </div>
+    <div class="impact-card b">
+      <p class="impact-title">$250K brand tracker approved</p>
+      <p class="impact-body">External study greenlit with a <strong>revised instrument</strong> &mdash; competitor sets, attributes, and segments updated based on findings.</p>
+    </div>
+    <div class="impact-card c">
+      <p class="impact-title">Follow-up study planned</p>
+      <p class="impact-body">New qualitative study on <strong>value propositions</strong> scoped as a direct follow-on. The audit identified <em>what</em> buyers value; the next study tests <em>how to message it</em>.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ 8. REFLECTIONS ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Reflections</h2>
+    <span class="section-eyebrow">Learnings</span>
+  </div>
+
+  <div class="reflect good">
+    <p class="reflect-title">What worked</p>
+    <p class="reflect-body">Measuring <strong>multiple populations</strong> &mdash; market awareness (survey), in-funnel comprehension (Gong), revenue correlation (won/lost). The headline finding that confusion doesn't predict revenue only emerged because I had both the comprehension data <em>and</em> the outcome data.</p>
+  </div>
+  <div class="reflect diff">
+    <p class="reflect-title">What I'd change</p>
+    <p class="reflect-body">More upfront <strong>LLM coding calibration</strong>. The 77% agreement rate means systematic error I can document but not quantify. A fourth calibration pass (2&ndash;3 days) would have tightened findings on the exact attributes that mattered most. I'd also build the <strong>Salesforce matching pipeline earlier</strong> to improve the 62.5% match rate. And I'd loop <strong>product-level PMMs into more of the process</strong>, not just the CMO. I had executive buy-in from the start &mdash; ironically the opposite of my usual challenge &mdash; but the PMMs who'd actually use the playbook daily weren't seeing findings until late. Earlier involvement would have sharpened the recommendations and accelerated adoption.</p>
+  </div>
+  <div class="reflect learn">
+    <p class="reflect-title">What I learned</p>
+    <p class="reflect-body">AI augmentation changed what I could <em>do</em>, but not what I needed to <em>decide</em>. Claude Code was a <strong>10x throughput multiplier</strong> on structured tasks and a <strong>0x capability addition</strong> on judgment tasks. Designing my research to account for that asymmetry was the key architectural decision.</p>
+  </div>
+</section>
+
+
+<footer class="page-footer">
+  <span><strong>Brand Perception Audit</strong> &middot; Case Study</span>
+  <span>Brayden Decker &middot; 2025&ndash;2026</span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: Financial Institution Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&family=Montserrat:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ink: #1C1C28;
+  --fg-1: #1C1C28;
+  --fg-2: #4A4A5A;
+  --fg-3: #7A7A8A;
+  --bg-1: #FFFFFF;
+  --bg-2: #F7F7F9;
+  --bg-3: #EDEDF0;
+  --border-subtle: rgba(0,0,0,0.07);
+  --border-default: rgba(0,0,0,0.13);
+  --accent: #3D5A80;
+  --accent-light: #E8EFF6;
+  --accent-text: #2B4162;
+  --warm: #C76E45;
+  --warm-light: #FDF0EB;
+  --success-fg: #2E7D6B;
+  --success-bg: #E6F5F0;
+  --success-solid: #3DAA8F;
+  --warning-fg: #946B2D;
+  --warning-bg: #FDF6E7;
+  --error-fg: #9B3B3B;
+  --error-bg: #FDE8E8;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  font-family: var(--font-body); color: var(--fg-1); background: var(--bg-1);
+  margin: 0; padding: 0; font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+.page { max-width: 960px; margin: 0 auto; padding: 64px 48px 96px; }
+
+/* ── Hero ── */
+.hero { padding-bottom: 48px; }
+.eyebrow {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 14px;
+}
+.hero-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 42px; line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0 0 20px; max-width: 820px;
+}
+.hero-title em { font-style: italic; font-weight: 500; color: var(--accent); }
+.hero-sub {
+  font-size: 17px; line-height: 1.6; color: var(--fg-2);
+  max-width: 700px; margin: 0 0 28px;
+}
+.meta-row {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  font-size: 13px; color: var(--fg-3);
+  border-top: 1px solid var(--border-subtle); padding-top: 16px;
+}
+.meta-row strong { color: var(--fg-2); font-weight: 600; }
+
+/* ── Stat strip ── */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 14px; margin: 0 0 56px;
+}
+.stat-cell {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 22px 18px; text-align: center;
+  border-top: 3px solid var(--accent);
+}
+.stat-num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 36px; line-height: 1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 12px; color: var(--fg-3); line-height: 1.35; }
+
+/* ── Section ── */
+section { margin-bottom: 56px; }
+.section-head {
+  border-top: 1px solid var(--border-default);
+  padding-top: 24px; margin-bottom: 16px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 20px;
+}
+.section-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 26px; line-height: 1.15; letter-spacing: -0.015em;
+  color: var(--ink); margin: 0;
+}
+.section-title em { font-style: italic; font-weight: 500; color: var(--accent); }
+.section-eyebrow {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); white-space: nowrap;
+}
+.section-caption {
+  font-size: 14px; color: var(--fg-2); line-height: 1.6;
+  margin: 0 0 20px; max-width: 680px;
+}
+
+/* ── Dark callout ── */
+.callout-dark {
+  background: var(--ink); color: #fff;
+  border-radius: var(--radius-lg); padding: 22px 26px; margin-bottom: 18px;
+}
+.callout-dark .eyebrow { color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.callout-dark-headline {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 20px; line-height: 1.35; letter-spacing: -0.01em;
+  color: #fff; margin: 0;
+}
+.callout-dark-headline strong { color: var(--success-solid); font-weight: 700; }
+
+/* ── Timeline ── */
+.timeline { margin: 20px 0; position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px;
+  width: 2px; background: var(--bg-3);
+}
+.tl-item {
+  position: relative; padding: 0 0 20px;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: ''; position: absolute; left: -24px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg-3); border: 2px solid var(--fg-3);
+}
+.tl-item.active::before { background: var(--accent); border-color: var(--accent); }
+.tl-item.highlight::before { background: var(--success-solid); border-color: var(--success-fg); }
+.tl-year {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 13px; color: var(--fg-3); margin: 0 0 3px;
+  letter-spacing: -0.005em;
+}
+.tl-item.active .tl-year { color: var(--accent); }
+.tl-item.highlight .tl-year { color: var(--success-fg); }
+.tl-text { font-size: 13px; line-height: 1.5; color: var(--fg-2); margin: 0; }
+.tl-text strong { color: var(--fg-1); }
+
+/* ── Product cards (reused strat-grid pattern) ── */
+.prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.prod-card {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 18px 16px 16px; border-top: 3px solid var(--accent);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.prod-card.loyalty { border-top-color: var(--success-solid); }
+.prod-card.fraud { border-top-color: var(--warm); }
+.prod-name { font-weight: 700; font-size: 14px; color: var(--ink); margin: 0; }
+.prod-desc { font-size: 12.5px; line-height: 1.5; color: var(--fg-2); margin: 0; }
+.prod-desc strong { color: var(--fg-1); }
+.prod-origin {
+  font-size: 11px; color: var(--fg-3); font-style: italic;
+  margin: 2px 0 0; padding-top: 6px; border-top: 1px solid var(--border-subtle);
+}
+
+/* ── Outcome items ── */
+.outcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+.outcome-card {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 20px 18px; border-top: 3px solid var(--accent);
+  text-align: center;
+}
+.outcome-num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 32px; line-height: 1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.outcome-label { font-size: 12px; color: var(--fg-3); line-height: 1.35; }
+.outcome-detail {
+  background: var(--bg-2); border-radius: var(--radius-md);
+  padding: 14px 16px; margin-bottom: 10px;
+  border-left: 3px solid var(--border-default);
+}
+.outcome-detail.key { border-left-color: var(--success-solid); }
+.outcome-detail-title { font-weight: 700; font-size: 13px; color: var(--ink); margin: 0 0 4px; }
+.outcome-detail-body { font-size: 12.5px; line-height: 1.5; color: var(--fg-2); margin: 0; }
+.outcome-detail-body strong { color: var(--fg-1); }
+
+/* ── Quote ── */
+.quote-block {
+  border-left: 3px solid var(--accent);
+  padding: 12px 18px; margin: 18px 0;
+  background: var(--bg-2); border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.quote-text { font-size: 14px; line-height: 1.6; color: var(--fg-1); font-style: italic; margin: 0 0 4px; }
+.quote-source { font-size: 11px; color: var(--fg-3); font-style: normal; }
+
+/* ── Pills ── */
+.pills { display: flex; gap: 4px; flex-wrap: wrap; }
+.pill {
+  display: inline-block; font-size: 10px; line-height: 1;
+  font-weight: 600; padding: 4px 8px; border-radius: var(--radius-sm);
+}
+.pill-win { background: var(--success-bg); color: var(--success-fg); }
+.pill-watch { background: var(--error-bg); color: var(--error-fg); }
+.pill-neutral { background: var(--bg-3); color: var(--fg-2); }
+
+/* ── Impact cards ── */
+.impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.impact-card {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 20px 18px; border-top: 3px solid;
+}
+.impact-card.a { border-top-color: var(--success-solid); }
+.impact-card.b { border-top-color: var(--accent); }
+.impact-card.c { border-top-color: var(--warm); }
+.impact-title { font-weight: 700; font-size: 14px; color: var(--ink); margin: 0 0 6px; }
+.impact-body { font-size: 12.5px; line-height: 1.5; color: var(--fg-2); margin: 0; }
+.impact-body strong { color: var(--fg-1); }
+
+/* ── Reflection blocks ── */
+.reflect {
+  padding: 16px 20px; margin: 14px 0;
+  background: var(--bg-2); border-left: 3px solid;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.reflect.good { border-left-color: var(--success-solid); }
+.reflect.diff { border-left-color: var(--warm); }
+.reflect.learn { border-left-color: var(--accent); }
+.reflect-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; margin: 0 0 5px;
+}
+.reflect.good .reflect-title { color: var(--success-fg); }
+.reflect.diff .reflect-title { color: var(--warm); }
+.reflect.learn .reflect-title { color: var(--accent); }
+.reflect-body { font-size: 13px; line-height: 1.55; color: var(--fg-2); margin: 0; }
+.reflect-body strong { color: var(--fg-1); }
+
+/* ── Connector ── */
+.connector {
+  text-align: center; padding: 6px 0; margin: -10px 0 0;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--fg-3);
+}
+
+/* ── Caption ── */
+.caption {
+  font-size: 11px; color: var(--fg-3); font-style: italic;
+  margin: 6px 0 0; line-height: 1.45;
+}
+.caption strong { color: var(--fg-2); font-weight: 600; font-style: normal; }
+
+/* ── Footer ── */
+.page-footer {
+  margin-top: 56px; padding-top: 20px;
+  border-top: 1px solid var(--border-default);
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; color: var(--fg-3);
+}
+.page-footer strong { color: var(--fg-2); font-weight: 500; }
+
+@media (max-width: 800px) {
+  .page { padding: 32px 20px 64px; }
+  .hero-title { font-size: 30px; }
+  .stat-strip, .prod-grid, .outcome-grid, .impact-grid { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .page { max-width: 100%; padding: 32px 24px; }
+  .callout-dark { background: var(--bg-3) !important; color: var(--fg-1) !important; border: 1px solid var(--border-default); }
+  .callout-dark .eyebrow { color: var(--accent) !important; }
+  .callout-dark-headline, .callout-dark-headline strong { color: var(--ink) !important; }
+  section { page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<!-- PASSWORD GATE -->
+<div id="gate" style="position:fixed;inset:0;z-index:1000;background:#1C1C28;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;">
+  <h1 style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:28px;color:#fff;margin:0;letter-spacing:-0.02em;">Brayden Decker</h1>
+  <p style="font-size:14px;color:rgba(255,255,255,0.5);margin:0;">This portfolio is password-protected.</p>
+  <form id="gate-form" style="display:flex;gap:8px;">
+    <input type="password" id="gate-input" placeholder="Enter password" autocomplete="off" autofocus style="font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;padding:10px 16px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;background:rgba(255,255,255,0.08);color:#fff;outline:none;width:240px;">
+    <button type="submit" style="font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:600;font-size:14px;padding:10px 20px;border:none;border-radius:8px;background:#3D5A80;color:#fff;cursor:pointer;">Enter</button>
+  </form>
+  <p id="gate-error" style="font-size:13px;color:#E57373;height:18px;margin:0;"></p>
+</div>
+<!-- NAV -->
+<nav style="border-bottom:1px solid rgba(0,0,0,0.13);padding:14px 48px;display:flex;justify-content:space-between;align-items:center;background:#fff;">
+  <a href="index.html" style="font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:15px;color:#1C1C28;text-decoration:none;letter-spacing:-0.01em;">Brayden Decker</a>
+  <div style="display:flex;gap:6px;">
+    <a href="index.html" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">About</a>
+    <a href="brand-perception.html" class="nav-cs-link" data-page="brand-perception" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">Brand Perception</a>
+    <a href="fi-insights.html" class="nav-cs-link" data-page="fi-insights" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">FI Insights</a>
+    <a href="strategic-jtbd.html" class="nav-cs-link" data-page="strategic-jtbd" style="font-size:12px;font-weight:600;color:#7A7A8A;text-decoration:none;padding:6px 12px;border-radius:8px;">Strategic JTBD</a>
+  </div>
+</nav>
+<script>
+(function() {
+  var PASS = 'bdeck1485';
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('gate-input');
+  var error = document.getElementById('gate-error');
+  if (sessionStorage.getItem('portfolio-auth') === 'true') {
+    gate.style.display = 'none';
+  }
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (input.value === PASS) {
+      sessionStorage.setItem('portfolio-auth', 'true');
+      gate.style.display = 'none';
+    } else {
+      error.textContent = 'Incorrect password.';
+      input.value = '';
+      input.focus();
+    }
+  });
+  var page = location.pathname.split('/').pop().replace('.html','');
+  document.querySelectorAll('.nav-cs-link').forEach(function(a) {
+    if (a.dataset.page === page) {
+      a.style.background = '#1C1C28';
+      a.style.color = '#fff';
+    }
+  });
+})();
+</script>
+
+<div class="page">
+
+<!-- ════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════ -->
+<div class="hero">
+  <p class="eyebrow">Case Study</p>
+  <h1 class="hero-title">A rejected finding became a <em>launched product suite.</em></h1>
+  <p class="hero-sub">I spent three years building, documenting, and championing an evidence base for financial institution insights at Plaid. The research outlived its initial rejection and became the foundation of Plaid Bank Intelligence &mdash; now an org-level priority with 39 beta partners.</p>
+  <div class="meta-row">
+    <span><strong>Brayden Decker</strong> &middot; Sole Researcher, FI Product Team</span>
+    <span><strong>2023&ndash;2026</strong> &middot; Continuous research</span>
+    <span><strong>Plaid</strong></span>
+  </div>
+</div>
+
+<div class="stat-strip">
+  <div class="stat-cell">
+    <div class="stat-num">70+</div>
+    <div class="stat-label">Interviews across FI landscape</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">39</div>
+    <div class="stat-label">Beta partners (retention + fraud)</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">3yr</div>
+    <div class="stat-label">From finding to launched product</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">1</div>
+    <div class="stat-label">Org-level NEA goal</div>
+  </div>
+</div>
+
+
+<!-- ═══ 1. THE DISCOVERY ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">FIs didn't want a dashboard. They wanted <em>segmentation.</em></h2>
+    <span class="section-eyebrow">The Discovery</span>
+  </div>
+  <p class="section-caption">In early 2023, I was researching a dashboard concept that would show financial institutions which apps their customers used. During discovery, the conversation kept drifting from the dashboard to something more fundamental.</p>
+
+  <div class="callout-dark">
+    <p class="eyebrow">The unmet need</p>
+    <p class="callout-dark-headline">FIs wanted to <strong>segment and analyze usage patterns</strong> &mdash; to identify their primary customers, the apps those customers used, and any apps competing with the FI's own products. They assumed aggregators already had this capability.</p>
+  </div>
+
+  <p class="section-caption">Despite being a clear, recurring priority, the PMs were hesitant. The visibility would help institutions on Plaid's free API standard but could strain relationships with paying customers. <strong>The finding was acknowledged and set aside.</strong></p>
+
+  <p style="font-size:13px;font-weight:600;color:var(--fg-2);margin:18px 0 8px;">JTBD synthesis: 70+ interviews, two top jobs</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="outcome-detail key">
+      <p class="outcome-detail-title">Understand My Consumers' App Usage</p>
+      <p class="outcome-detail-body">Evidence level: <strong>Highest (Top Job)</strong>. FIs wanted to know which third-party apps their customers connected to, how frequently, and what it revealed about financial behavior.</p>
+    </div>
+    <div class="outcome-detail key">
+      <p class="outcome-detail-title">Manipulate Aggregator Data for Consumer Segmentation</p>
+      <p class="outcome-detail-body">Evidence level: <strong>Very High</strong>. FIs wanted to cross-reference app usage with customer segments to identify cash cows and competitive threats.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ 2. THE COMPOUNDING ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">The evidence <em>compounded</em></h2>
+    <span class="section-eyebrow">The Arc</span>
+  </div>
+  <p class="section-caption">Every research touchpoint over the next two years reinforced the same signal. Meanwhile, external forces were removing the objections that had blocked the idea.</p>
+
+  <div class="timeline">
+    <div class="tl-item active">
+      <p class="tl-year">Early 2023</p>
+      <p class="tl-text"><strong>Initial discovery.</strong> Dashboard research surfaces segmentation as the real need. PMs decline &mdash; risk to paying customer relationships.</p>
+    </div>
+    <div class="tl-item active">
+      <p class="tl-year">Mid 2023</p>
+      <p class="tl-text"><strong>JTBD synthesis.</strong> 70+ interviews confirm two top jobs. I document findings in year-end reports and champion them through ongoing conversations.</p>
+    </div>
+    <div class="tl-item active">
+      <p class="tl-year">Late 2023</p>
+      <p class="tl-text"><strong>CFPB 1033 ruling.</strong> Open banking established as a consumer right. Market softens toward data portability &mdash; reducing the competitive-risk objection.</p>
+    </div>
+    <div class="tl-item active">
+      <p class="tl-year">2024</p>
+      <p class="tl-text"><strong>Ongoing research reinforces.</strong> FI stakeholders consistently say segmentation is <strong>crucial for Plaid API adoption</strong>. Smaller institutions see insights as leveling the playing field. Competitors already offering basic versions.</p>
+    </div>
+    <div class="tl-item highlight">
+      <p class="tl-year">Mid 2024</p>
+      <p class="tl-text"><strong>The PRD moment.</strong> While I'm on parental leave, the PM who initially rejected the idea digs up my JTBD synthesis and inserts it as key justification in a PRD for an enhanced FI insights product.</p>
+    </div>
+    <div class="tl-item highlight">
+      <p class="tl-year">October 2025</p>
+      <p class="tl-text"><strong>Plaid Bank Intelligence launches.</strong> Retention Score enters beta &mdash; the first product in the suite.</p>
+    </div>
+    <div class="tl-item highlight">
+      <p class="tl-year">May 2026</p>
+      <p class="tl-text"><strong>Suite expands at Plaid Effects.</strong> Fraud Insights + Loyalty Insights announced. Four new capabilities. Product language maps 1:1 to JTBDs.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ 3. THE VINDICATION ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">I came back from leave to find my research <em>in a PRD.</em></h2>
+    <span class="section-eyebrow">The Turning Point</span>
+  </div>
+
+  <div class="callout-dark">
+    <p class="eyebrow">What happened</p>
+    <p class="callout-dark-headline">The PM who had initially balked at the insights product <strong>dug up my JTBD artifacts and year-end reports</strong> and used them as key justification for a new product. The research didn't persuade in the moment &mdash; it was available when the moment arrived.</p>
+  </div>
+
+  <p class="section-caption">The research survived because it was preserved in multiple formats: JTBD synthesis decks, year-end reports, and interview documentation that a PM could find and pull up independently. Research that is documented, repeated, and contextualized outlasts short-term roadmap pressure.</p>
+</section>
+
+
+<!-- ═══ 4. THE PRODUCT ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">JTBDs became <em>product features</em></h2>
+    <span class="section-eyebrow">Plaid Bank Intelligence</span>
+  </div>
+  <p class="section-caption">What launched maps almost 1:1 onto the JTBDs I surfaced years earlier.</p>
+
+  <div class="prod-grid">
+    <div class="prod-card loyalty">
+      <p class="prod-name">Primacy Score</p>
+      <p class="prod-desc">User-level 0&ndash;100 score built on <strong>share of network</strong>, <strong>competitive standing</strong>, and <strong>engagement quality</strong>.</p>
+      <p class="prod-origin">Research origin: the "competitive-context segmentation" banks asked for in 2023</p>
+    </div>
+    <div class="prod-card loyalty">
+      <p class="prod-name">Retention Score</p>
+      <p class="prod-desc">Flags direct deposit <strong>churn risk</strong> weeks or months before internal FI systems would detect it.</p>
+      <p class="prod-origin">Research origin: "understand where you stand in your customer's financial life"</p>
+    </div>
+    <div class="prod-card fraud">
+      <p class="prod-name">Connection Risk Score</p>
+      <p class="prod-desc">ML-driven fraud detection at the <strong>third-party app connection event</strong>.</p>
+      <p class="prod-origin">Research origin: fraud prevention needs surfaced in FI interviews</p>
+    </div>
+    <div class="prod-card fraud">
+      <p class="prod-name">Network Alerts</p>
+      <p class="prod-desc">Network-wide <strong>account takeover signals</strong> pushed to banks in real time.</p>
+      <p class="prod-origin">Research origin: cross-institution fraud patterns FIs said they lacked visibility into</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ 5. THE LANGUAGE TEST ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">The product team's language now sounds like <em>my JTBDs.</em></h2>
+    <span class="section-eyebrow">Validation</span>
+  </div>
+
+  <div class="quote-block">
+    <p class="quote-text">"With Bank Intelligence, our customers now have a suite of tools that give them insights into their relationship with their users as well as the safeguards they need to protect that relationship... It's also a meaningful opportunity to convert data partner-only relationships into Plaid customers."</p>
+    <p class="quote-source">&mdash; Internal launch announcement, May 2026</p>
+  </div>
+
+  <div class="quote-block">
+    <p class="quote-text">"By 2028, Bank Intelligence is the substrate for our DP relationships &mdash; DPs rely on our insights for better business outcomes on user engagement and fraud reduction, and being integrated with Plaid is value-accretive enough that DPs seek deeper participation."</p>
+    <p class="quote-source">&mdash; 2026 NEA two-year strategy</p>
+  </div>
+
+  <p class="caption">"Share of network," "competitive standing," "engagement quality" &mdash; these constructs started as bullet points in a 2023 interview synthesis.</p>
+</section>
+
+
+<!-- ═══ 6. BUSINESS OUTCOMES ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Measurable <em>commercial motion</em></h2>
+    <span class="section-eyebrow">Business Outcomes</span>
+  </div>
+
+  <div class="outcome-grid">
+    <div class="outcome-card" style="border-top-color:var(--success-solid);">
+      <div class="outcome-num">19</div>
+      <div class="outcome-label">Retention beta partners</div>
+    </div>
+    <div class="outcome-card" style="border-top-color:var(--warm);">
+      <div class="outcome-num">20</div>
+      <div class="outcome-label">Fraud beta partners</div>
+    </div>
+    <div class="outcome-card" style="border-top-color:var(--accent);">
+      <div class="outcome-num">3</div>
+      <div class="outcome-label">Signed DP amendments</div>
+    </div>
+  </div>
+
+  <div class="outcome-detail key">
+    <p class="outcome-detail-title">Org-level NEA goal for 2026</p>
+    <p class="outcome-detail-body">Bank Intelligence is one of <strong>three NEA organizational goals</strong>, with explicit key results: land 5 paying DP/platform customers by EoY, inbound fraud signals from 5 DPs. H1 commitment: 4 betas + MVP launch of bi-directional fraud signals.</p>
+  </div>
+
+  <div class="outcome-detail key">
+    <p class="outcome-detail-title">Named partners in active betas</p>
+    <p class="outcome-detail-body"><strong>Retention:</strong> Step, Current, Chime, GreenFi (active churn data contributions). <strong>Fraud:</strong> Q2 (committed H1 2026 go-live for ATO signals), Fiserv, Alkami, Jack Henry Banno.</p>
+  </div>
+
+  <div class="outcome-detail">
+    <p class="outcome-detail-title">Net-new pipeline from GTM outreach</p>
+    <p class="outcome-detail-body">March 2026 outreach produced first meetings with direct FIs (Veridian CU, Elevations CU, Found) and platforms (Jack Henry, Bankjoy, Mahalo). Found committed to internal Primacy Score analysis. Target audience expanded by <strong>70+ DPs</strong>.</p>
+  </div>
+
+  <div class="outcome-detail">
+    <p class="outcome-detail-title">First commercial amendments signed</p>
+    <p class="outcome-detail-body">Bank Intelligence-specific contract amendments with <strong>Chime</strong> (signed Feb 2026), <strong>Alkami</strong>, and <strong>Jack Henry/Banno</strong> &mdash; granting 3-month evaluation period in exchange for structured feedback.</p>
+  </div>
+
+  <div class="outcome-detail">
+    <p class="outcome-detail-title">Codified as long-term DP value exchange</p>
+    <p class="outcome-detail-body">The 2026 two-year strategy designates Bank Intelligence as <em>the</em> data partner value exchange: <strong>"By 2028, Bank Intelligence is the substrate for our DP relationships."</strong> The original insight is now the organizing principle for an entire side of Plaid's business.</p>
+  </div>
+
+  <div class="outcome-detail">
+    <p class="outcome-detail-title">Adjacent research validates baseline</p>
+    <p class="outcome-detail-body">In a follow-on DPD Insights study I ran in late 2025, participants said app usage and ecosystem insights were <strong>"already largely satisfied by Bank Intelligence"</strong> &mdash; letting me redirect discovery toward newer unmet needs.</p>
+  </div>
+</section>
+
+
+<!-- ═══ 7. REFLECTIONS ═══ -->
+<section>
+  <div class="section-head">
+    <h2 class="section-title">Reflections</h2>
+    <span class="section-eyebrow">Learnings</span>
+  </div>
+
+  <div class="reflect good">
+    <p class="reflect-title">Documentation survives churn</p>
+    <p class="reflect-body">Research that is <strong>documented, repeated, and contextualized</strong> survives leadership churn and short-term roadmap pressure. The finding was rejected when first presented &mdash; but because it was preserved in JTBD artifacts, year-end reports, and interview documents, a PM could pull it up independently a year later.</p>
+  </div>
+
+  <div class="reflect good">
+    <p class="reflect-title">Long-horizon work compounds</p>
+    <p class="reflect-body">The same interview corpus that informed Bank Intelligence is still feeding adjacent decisions: the <strong>1033 Compliance research</strong>, the <strong>1PN/Passport recommendations</strong>, and the <strong>2-Way Value product research plan</strong>. One body of evidence, multiple product outcomes.</p>
+  </div>
+
+  <div class="reflect diff">
+    <p class="reflect-title">What I'd change</p>
+    <p class="reflect-body">I should have been <strong>more persistent in following the product through development</strong>, not just the research phase. I checked in occasionally, but frequent, deliberate check-ins would have given me more influence on product direction &mdash; and more importantly, let me advocate for measuring outcomes like <strong>user satisfaction and adoption quality</strong> rather than just shipping features. The research got the product built; staying closer to the build would have made it better.</p>
+  </div>
+
+  <div class="reflect learn">
+    <p class="reflect-title">The bigger lesson</p>
+    <p class="reflect-body">A single research project is rarely enough to change a roadmap. A <strong>continuous research program</strong> &mdash; refreshed, re-synthesized, and re-championed across cycles &mdash; eventually does. Market shifts create the moment, but only if the evidence is already in place.</p>
+  </div>
+</section>
+
+
+<footer class="page-footer">
+  <span><strong>Financial Institution Insights</strong> &middot; Case Study</span>
+  <span>Brayden Decker &middot; 2023&ndash;2026</span>
+</footer>
+
+</div>
+</body>
+</html>

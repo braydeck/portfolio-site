@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brayden Decker — Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --ink: #1C1C28;
+  --fg-1: #1C1C28;
+  --fg-2: #4A4A5A;
+  --fg-3: #7A7A8A;
+  --bg-1: #FFFFFF;
+  --bg-2: #F7F7F9;
+  --bg-3: #EDEDF0;
+  --border-subtle: rgba(0,0,0,0.07);
+  --border-default: rgba(0,0,0,0.13);
+  --accent: #3D5A80;
+  --accent-light: #E8EFF6;
+  --warm: #C76E45;
+  --success-solid: #3DAA8F;
+  --success-fg: #2E7D6B;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  font-family: var(--font-body); color: var(--fg-1); background: var(--bg-1);
+  margin: 0; padding: 0; font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Password gate ── */
+#gate {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px;
+}
+#gate.hidden { display: none; }
+#gate h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 28px; color: #fff; margin: 0; letter-spacing: -0.02em;
+}
+#gate p { font-size: 14px; color: rgba(255,255,255,0.5); margin: 0; }
+#gate form { display: flex; gap: 8px; }
+#gate input[type="password"] {
+  font-family: var(--font-body); font-size: 15px;
+  padding: 10px 16px; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-md); background: rgba(255,255,255,0.08);
+  color: #fff; outline: none; width: 240px;
+}
+#gate input[type="password"]::placeholder { color: rgba(255,255,255,0.3); }
+#gate input[type="password"]:focus { border-color: var(--accent); }
+#gate button {
+  font-family: var(--font-body); font-weight: 600; font-size: 14px;
+  padding: 10px 20px; border: none; border-radius: var(--radius-md);
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+#gate button:hover { background: #4A6A90; }
+#gate-error {
+  font-size: 13px; color: #E57373; height: 18px; margin: 0;
+}
+
+/* ── Nav header ── */
+.nav {
+  border-bottom: 1px solid var(--border-default);
+  padding: 14px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bg-1);
+}
+.nav-name {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 15px; color: var(--ink); text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nav-links { display: flex; gap: 6px; }
+.nav-links a {
+  font-size: 12px; font-weight: 600; color: var(--fg-3);
+  text-decoration: none; padding: 6px 12px;
+  border-radius: var(--radius-md); transition: background 0.15s, color 0.15s;
+}
+.nav-links a:hover { background: var(--bg-2); color: var(--fg-1); }
+.nav-links a.active { background: var(--ink); color: #fff; }
+
+/* ── Content ── */
+#content { display: none; }
+#content.visible { display: block; }
+
+.page { max-width: 960px; margin: 0 auto; padding: 56px 48px 96px; }
+
+/* ── Bio section ── */
+.bio { display: flex; gap: 36px; align-items: flex-start; margin-bottom: 48px; }
+.bio-photo {
+  width: 140px; height: 140px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0;
+  border: 3px solid var(--bg-3);
+}
+.bio-text { flex: 1; }
+.bio-name {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 32px; line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--ink); margin: 0 0 8px;
+}
+.bio-title {
+  font-size: 14px; color: var(--fg-3); margin: 0 0 14px;
+  font-weight: 500;
+}
+.bio-summary {
+  font-size: 15px; line-height: 1.6; color: var(--fg-2);
+  margin: 0 0 18px; max-width: 600px;
+}
+.bio-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.bio-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  text-decoration: none; padding: 7px 14px;
+  border: 1px solid var(--border-default); border-radius: var(--radius-md);
+  transition: background 0.15s;
+}
+.bio-link:hover { background: var(--accent-light); }
+.bio-link svg { width: 14px; height: 14px; }
+
+/* ── Case study cards ── */
+.cs-section-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 22px; color: var(--ink); margin: 0 0 6px;
+  letter-spacing: -0.01em;
+  border-top: 1px solid var(--border-default);
+  padding-top: 24px;
+}
+.cs-section-sub {
+  font-size: 14px; color: var(--fg-3); margin: 0 0 20px;
+}
+.cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cs-card {
+  background: var(--bg-2); border-radius: var(--radius-lg);
+  padding: 22px 20px 18px; border-top: 4px solid;
+  text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.cs-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+.cs-card.bp { border-top-color: var(--accent); }
+.cs-card.fi { border-top-color: var(--success-solid); }
+.cs-card.jtbd { border-top-color: var(--warm); }
+.cs-card-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; margin: 0;
+}
+.cs-card.bp .cs-card-eyebrow { color: var(--accent); }
+.cs-card.fi .cs-card-eyebrow { color: var(--success-fg); }
+.cs-card.jtbd .cs-card-eyebrow { color: var(--warm); }
+.cs-card-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 16px; line-height: 1.25; letter-spacing: -0.01em;
+  color: var(--ink); margin: 0;
+}
+.cs-card-desc {
+  font-size: 12.5px; line-height: 1.5; color: var(--fg-2);
+  margin: 0; flex: 1;
+}
+.cs-card-stats {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  padding-top: 8px; border-top: 1px solid var(--border-subtle);
+}
+.cs-card-stat {
+  font-size: 11px; color: var(--fg-3);
+}
+.cs-card-stat strong {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 16px; color: var(--ink); display: block;
+  font-variant-numeric: tabular-nums;
+}
+.cs-card-cta {
+  font-size: 12px; font-weight: 600; color: var(--accent);
+  margin: 0;
+}
+.cs-card.fi .cs-card-cta { color: var(--success-fg); }
+.cs-card.jtbd .cs-card-cta { color: var(--warm); }
+
+/* ── Footer ── */
+.page-footer {
+  margin-top: 48px; padding-top: 20px;
+  border-top: 1px solid var(--border-default);
+  font-size: 11px; color: var(--fg-3);
+}
+
+@media (max-width: 800px) {
+  .nav { padding: 12px 20px; }
+  .page { padding: 32px 20px 64px; }
+  .bio { flex-direction: column; align-items: center; text-align: center; }
+  .bio-links { justify-content: center; }
+  .cs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ PASSWORD GATE ═══ -->
+<div id="gate">
+  <h1>Brayden Decker</h1>
+  <p>This portfolio is password-protected.</p>
+  <form id="gate-form">
+    <input type="password" id="gate-input" placeholder="Enter password" autocomplete="off" autofocus>
+    <button type="submit">Enter</button>
+  </form>
+  <p id="gate-error"></p>
+</div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div id="content">
+
+<nav class="nav">
+  <a href="index.html" class="nav-name">Brayden Decker - Researcher</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">About</a>
+    <a href="brand-perception.html">Brand Perception</a>
+    <a href="fi-insights.html">FI Insights</a>
+    <a href="strategic-jtbd.html">Strategic JTBD</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ═══ BIO ═══ -->
+  <div class="bio">
+    <img src="assets/profile.jpg" alt="Brayden Decker" class="bio-photo">
+    <div class="bio-text">
+      <h1 class="bio-name">Brayden Decker</h1>
+      <p class="bio-title">Senior Product Researcher, B2B Lead</p>
+      <p class="bio-summary">Mixed methods researcher who builds quantitative research programs &mdash; Bayesian analysis, conjoint, market simulation &mdash; in B2B environments where the buyers are professional operators in regulated industries. Established research practices from zero at three companies, synthesized 10+ data sources into segmented market intelligence that reshaped GTM strategy, and built AI-enabled analysis infrastructure that made 1,000+ call research programs feasible.</p>
+      <div class="bio-links">
+        <a href="https://www.linkedin.com/in/brayden-decker/" target="_blank" rel="noopener" class="bio-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="assets/Brayden_Decker_Resume.pdf" download class="bio-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CASE STUDIES ═══ -->
+  <h2 class="cs-section-title">Case Studies</h2>
+  <p class="cs-section-sub">Selected research projects from Plaid and InsideSales.</p>
+
+  <div class="cs-grid">
+    <a href="brand-perception.html" class="cs-card bp">
+      <p class="cs-card-eyebrow">Plaid &middot; 2025&ndash;2026</p>
+      <h3 class="cs-card-title">Brand Perception Audit</h3>
+      <p class="cs-card-desc">AI-augmented mixed methods research across four product areas &mdash; rewriting PMM strategy and unlocking a $250K external study.</p>
+      <div class="cs-card-stats">
+        <div class="cs-card-stat"><strong>900+</strong>Gong calls</div>
+        <div class="cs-card-stat"><strong>800</strong>surveyed</div>
+        <div class="cs-card-stat"><strong>652</strong>won/lost</div>
+      </div>
+      <p class="cs-card-cta">View case study &rarr;</p>
+    </a>
+
+    <a href="fi-insights.html" class="cs-card fi">
+      <p class="cs-card-eyebrow">Plaid &middot; 2023&ndash;2026</p>
+      <h3 class="cs-card-title">FI Insights &rarr; Bank Intelligence</h3>
+      <p class="cs-card-desc">A three-year research arc: from rejected finding to launched product suite with 39 beta partners and org-level priority.</p>
+      <div class="cs-card-stats">
+        <div class="cs-card-stat"><strong>70+</strong>interviews</div>
+        <div class="cs-card-stat"><strong>39</strong>betas</div>
+        <div class="cs-card-stat"><strong>3yr</strong>arc</div>
+      </div>
+      <p class="cs-card-cta">View case study &rarr;</p>
+    </a>
+
+    <a href="strategic-jtbd.html" class="cs-card jtbd">
+      <p class="cs-card-eyebrow">InsideSales &middot; ~2021</p>
+      <h3 class="cs-card-title">Strategic JTBD Framework</h3>
+      <p class="cs-card-desc">Built a team's first strategic research framework from scratch &mdash; and used it to kill a product before it wasted resources.</p>
+      <div class="cs-card-stats">
+        <div class="cs-card-stat"><strong>18</strong>JTBDs</div>
+        <div class="cs-card-stat"><strong>100s</strong>data pts</div>
+        <div class="cs-card-stat"><strong>1</strong>bad product killed</div>
+      </div>
+      <p class="cs-card-cta">View case study &rarr;</p>
+    </a>
+  </div>
+
+  <footer class="page-footer">
+    <p>Brayden Decker &middot; braydeck@gmail.com</p>
+  </footer>
+
+</div><!-- .page -->
+</div><!-- #content -->
+
+<script>
+(function() {
+  var PASS = 'bdeck1485';
+  var gate = document.getElementById('gate');
+  var content = document.getElementById('content');
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('gate-input');
+  var error = document.getElementById('gate-error');
+
+  if (sessionStorage.getItem('portfolio-auth') === 'true') {
+    gate.classList.add('hidden');
+    content.classList.add('visible');
+    return;
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (input.value === PASS) {
+      sessionStorage.setItem('portfolio-auth', 'true');
+      gate.classList.add('hidden');
+      content.classList.add('visible');
+    } else {
+      error.textContent = 'Incorrect password.';
+      input.value = '';
+      input.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
